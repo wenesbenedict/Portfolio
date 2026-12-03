@@ -1,5 +1,12 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
+import {
+  useRef,
+  type AnchorHTMLAttributes,
+  type ButtonHTMLAttributes,
+  type PointerEvent,
+  type ReactNode,
+} from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 type Variant = 'primary' | 'secondary'
 
@@ -27,13 +34,29 @@ export function Button({
   className = '',
   ...props
 }: ButtonAsButton | ButtonAsLink) {
+  const reducedMotion = useReducedMotion()
+  const elRef = useRef<HTMLElement>(null)
+
+  const handlePointerMove = (e: PointerEvent<HTMLElement>) => {
+    if (reducedMotion || e.pointerType !== 'mouse' || !elRef.current) return
+    const rect = elRef.current.getBoundingClientRect()
+    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 7
+    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 5
+    elRef.current.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`
+  }
+
+  const handlePointerLeave = () => {
+    if (!elRef.current) return
+    elRef.current.style.transform = 'translate3d(0, 0, 0)'
+  }
+
   const baseStyles =
-    'group inline-flex items-center justify-center gap-3 min-h-[48px] px-5 py-3 text-sm font-semibold border transition-all duration-200 cursor-pointer'
+    'group inline-flex items-center justify-center gap-3 min-h-[46px] rounded-[2px] px-5 py-2.5 text-sm font-semibold border transition-[background-color,border-color,color,transform] duration-200 ease-out cursor-pointer'
 
   const variantStyles =
     variant === 'primary'
-      ? 'bg-[var(--accent-red)] border-transparent text-[var(--text-primary)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--accent-cyan)]'
-      : 'bg-[var(--surface-card)] border-[rgba(245,242,234,0.22)] text-[var(--text-primary)] hover:border-[var(--accent-cyan)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_rgba(255,49,85,0.45)]'
+      ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--bg-canvas)] hover:bg-[#d1e87b] hover:border-[#d1e87b]'
+      : 'bg-transparent border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--border-active)] hover:bg-[var(--bg-surface)]'
 
   const combined = `${baseStyles} ${variantStyles} ${className}`
 
@@ -52,7 +75,13 @@ export function Button({
 
   if ('href' in props && props.href !== undefined) {
     return (
-      <a data-magnetic className={combined} {...props}>
+      <a
+        ref={elRef as React.RefObject<HTMLAnchorElement>}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        className={combined}
+        {...props}
+      >
         {content}
       </a>
     )
@@ -60,7 +89,9 @@ export function Button({
 
   return (
     <button
-      data-magnetic
+      ref={elRef as React.RefObject<HTMLButtonElement>}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       className={combined}
       {...(props as ButtonHTMLAttributes<HTMLButtonElement>)}
     >

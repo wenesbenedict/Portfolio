@@ -12,11 +12,11 @@ export interface StoryPanel {
 }
 
 export const navItems: NavItem[] = [
-  { id: 'home', index: '01', label: 'Home' },
-  { id: 'about', index: '02', label: 'About' },
-  { id: 'arsenal', index: '03', label: 'Arsenal' },
-  { id: 'projects', index: '04', label: 'Projects' },
-  { id: 'journey', index: '05', label: 'Journey' },
+  { id: 'about', index: '01', label: 'About' },
+  { id: 'projects', index: '02', label: 'Projects' },
+  { id: 'arsenal', index: '03', label: 'Skills' },
+  { id: 'journey', index: '04', label: 'Journey' },
+  { id: 'certifications', index: '05', label: 'Certifications' },
   { id: 'contact', index: '06', label: 'Contact' },
 ]
 

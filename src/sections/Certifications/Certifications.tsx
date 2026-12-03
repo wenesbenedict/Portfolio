@@ -16,10 +16,10 @@ export function Certifications() {
       id="certifications"
       ref={sectionRef}
       aria-labelledby="certifications-title"
-      className="relative z-10 border-t border-[rgba(245,242,234,0.08)] bg-[var(--bg-secondary)] py-20 sm:py-24"
+      className="relative z-10 border-t border-[var(--border-hairline)] bg-[var(--bg-elevated)] py-24 sm:py-28"
     >
-      <div className="lab-container">
-        <div data-reveal>
+      <div className="editorial-container">
+        <div data-reveal-mask>
           <SectionHeading
             headingId="certifications-title"
             index="05"
@@ -29,27 +29,26 @@ export function Certifications() {
           />
         </div>
 
-        {/* Minimalist Verification Ledger (Zero Card Grid) */}
         <div
           data-reveal
-          className="divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]"
+          className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]"
         >
           {certificationsData.map((cert) => (
             <div
               key={cert.id}
-              className="group grid grid-cols-1 items-center gap-3 py-5 transition-colors hover:bg-[rgba(245,242,234,0.02)] sm:grid-cols-[72px_1.2fr_1fr_auto] sm:gap-6"
+              className="group grid grid-cols-1 items-center gap-3 py-5 transition-colors hover:bg-[var(--bg-surface)] sm:grid-cols-[96px_1.2fr_1fr_auto] sm:gap-6 sm:px-3"
             >
-              <span className="font-mono-tech text-xs text-[var(--accent-red)]">
-                {cert.index} // {cert.code}
+              <span className="font-mono-tech text-xs text-[var(--text-muted)] transition-colors group-hover:text-[var(--accent-primary)]">
+                {cert.index} · {cert.code}
               </span>
 
-              <h3 className="font-display text-lg font-bold tracking-[-0.03em] text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] sm:text-xl">
+              <h3 className="font-display text-lg font-semibold tracking-[-0.025em] text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-primary)] sm:text-xl">
                 {cert.title}
               </h3>
 
               <span className="text-sm text-[var(--text-secondary)]">{cert.issuer}</span>
 
-              <span className="font-mono-tech text-xs uppercase tracking-[0.06em] text-[var(--accent-cyan)] sm:text-right">
+              <span className="font-mono-tech text-xs text-[var(--text-secondary)] sm:text-right">
                 {cert.date}
               </span>
             </div>

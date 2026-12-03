@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
 import { ArrowRight, ArrowUpRight, ExternalLink, FolderGit2 } from 'lucide-react'
 import { animateSectionReveals } from '../../animations/scrollAnimations'
 import { SectionHeading } from '../../components/SectionHeading/SectionHeading'
@@ -9,10 +10,10 @@ interface SelectedWorkProps {
 }
 
 const statusToneClasses: Record<ProjectItem['statusTone'], string> = {
-  paused: 'border-[var(--border-red)] text-[var(--accent-red)]',
-  completed: 'border-[var(--border-cyan)] text-[var(--accent-cyan)]',
-  active: 'border-[var(--border-violet)] text-[var(--accent-violet)]',
-  prototype: 'border-[rgba(245,242,234,0.24)] text-[var(--text-secondary)]',
+  paused: 'border-[rgba(212,163,89,0.45)] text-[var(--status-paused)]',
+  completed: 'border-[var(--border-active)] text-[var(--accent-primary)]',
+  active: 'border-[rgba(142,155,119,0.45)] text-[var(--accent-secondary)]',
+  prototype: 'border-[var(--border-hairline)] text-[var(--text-secondary)]',
 }
 
 const screenshotNotes: Record<string, string> = {
@@ -28,19 +29,112 @@ function FlagshipVisual({ project }: { project: ProjectItem }) {
   const [polarMode, setPolarMode] = useState<'forecast' | 'optimize'>('forecast')
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({})
 
+  const shotFrameRef = useRef<HTMLDivElement>(null)
+  const shotCaptionRef = useRef<HTMLParagraphElement>(null)
+  const polarPanelRef = useRef<HTMLDivElement>(null)
+  const stageDetailRef = useRef<HTMLDivElement>(null)
+
+  const hasMountedShotRef = useRef(false)
+  const hasMountedPolarRef = useRef(false)
+  const hasMountedStageRef = useRef(false)
+
+  // Task-Tracker 4-view UI preview transition
+  useEffect(() => {
+    if (!hasMountedShotRef.current) {
+      hasMountedShotRef.current = true
+      return
+    }
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const targets = [shotFrameRef.current, shotCaptionRef.current].filter(
+        (el): el is HTMLDivElement | HTMLParagraphElement => Boolean(el),
+      )
+      if (!targets.length) return
+      gsap.fromTo(
+        targets,
+        { opacity: 0.35, y: 4 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.28,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        },
+      )
+    })
+    return () => mm.revert()
+  }, [activeShotIndex])
+
+  // PolarGrid AI Dual-Stage Engine transition
+  useEffect(() => {
+    if (!hasMountedPolarRef.current) {
+      hasMountedPolarRef.current = true
+      return
+    }
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      if (!polarPanelRef.current) return
+      gsap.fromTo(
+        polarPanelRef.current,
+        { opacity: 0, y: 6 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.26,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        },
+      )
+    })
+    return () => mm.revert()
+  }, [polarMode])
+
+  // VisionGuard AI 5-stage CV Pipeline Explorer transition
+  useEffect(() => {
+    if (!hasMountedStageRef.current) {
+      hasMountedStageRef.current = true
+      return
+    }
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      if (!stageDetailRef.current) return
+      gsap.fromTo(
+        stageDetailRef.current,
+        { opacity: 0, y: 6 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.24,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        },
+      )
+    })
+    return () => mm.revert()
+  }, [activeStageIndex])
+
   // 1. Task-Tracker: Real screenshot walkthrough
   if (project.screenshots && project.screenshots.length > 0) {
     const activeShot = project.screenshots[activeShotIndex] ?? project.screenshots[0]
     return (
-      <div className="border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
-        <div className="font-mono-tech flex items-center justify-between border-b border-[var(--border-subtle)] px-3.5 py-2 text-[0.6rem] uppercase tracking-[0.08em] text-[var(--text-secondary)]">
-          <span>WALKTHROUGH // 0{activeShotIndex + 1} OF 0{project.screenshots.length}</span>
-          <span className="text-[var(--accent-cyan)]">{activeShot.title}</span>
+      <div className="overflow-hidden rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)]">
+        <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 py-2.5 font-mono-tech text-xs text-[var(--text-secondary)]">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[var(--border-hairline)]" />
+            <span className="h-2 w-2 rounded-full bg-[var(--border-hairline)]" />
+            <span className="ml-1 text-[var(--text-muted)]">
+              0{activeShotIndex + 1} / 0{project.screenshots.length}
+            </span>
+          </div>
+          <span className="text-[var(--accent-primary)]">{activeShot.title}</span>
         </div>
 
-        <div className="relative aspect-video overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
+        <div
+          ref={shotFrameRef}
+          className="relative aspect-video overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
+        >
           {failedImages[activeShot.url] ? (
-            <div className="font-mono-tech grid h-full place-items-center p-4 text-center text-xs text-[var(--text-quiet)]">
+            <div className="font-mono-tech grid h-full place-items-center p-4 text-center text-xs text-[var(--text-muted)]">
               Screenshot preview unavailable offline ({activeShot.title})
             </div>
           ) : (
@@ -52,13 +146,13 @@ function FlagshipVisual({ project }: { project: ProjectItem }) {
               onError={() =>
                 setFailedImages((prev) => ({ ...prev, [activeShot.url]: true }))
               }
-              className="h-full w-full object-cover object-top transition-opacity duration-300"
+              className="h-full w-full object-contain object-center"
             />
           )}
         </div>
 
-        <div className="space-y-3 p-3.5">
-          <p className="text-xs text-[var(--text-secondary)]">
+        <div className="space-y-3 p-4">
+          <p ref={shotCaptionRef} className="text-xs leading-relaxed text-[var(--text-secondary)]">
             {screenshotNotes[activeShot.title] ?? `Verified ${activeShot.title} view.`}
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -66,12 +160,12 @@ function FlagshipVisual({ project }: { project: ProjectItem }) {
               <button
                 key={shot.title}
                 type="button"
-                data-cursor="node"
                 onClick={() => setActiveShotIndex(idx)}
-                className={`font-mono-tech border px-2.5 py-1 text-[0.6rem] uppercase tracking-[0.06em] transition-colors ${
+                aria-pressed={idx === activeShotIndex}
+                className={`font-mono-tech cursor-pointer rounded-[2px] border px-2.5 py-1 text-xs transition-colors ${
                   idx === activeShotIndex
-                    ? 'border-[var(--accent-cyan)] bg-[rgba(40,200,255,0.12)] text-[var(--text-primary)]'
-                    : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    ? 'border-[var(--border-active)] bg-[var(--accent-primary-dim)] text-[var(--accent-primary)]'
+                    : 'border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-active)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 0{idx + 1} {shot.title}
@@ -86,66 +180,69 @@ function FlagshipVisual({ project }: { project: ProjectItem }) {
   // 2. PolarGrid AI: Forecast -> Optimize interactive split
   if (project.id === 'polargrid-ai') {
     return (
-      <div className="tech-grid-bg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-5 sm:p-6">
-        <div className="font-mono-tech mb-4 flex items-center justify-between text-[0.6rem] uppercase tracking-[0.1em] text-[var(--text-quiet)]">
-          <span>DUAL-STAGE ENGINE</span>
-          <span className="text-[var(--accent-violet)]">ML → OPTIMIZATION</span>
+      <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5 sm:p-6">
+        <div className="font-mono-tech mb-4 flex items-center justify-between text-xs text-[var(--text-muted)]">
+          <span>Dual-Stage Engine</span>
+          <span className="text-[var(--accent-primary)]">ML → Optimization</span>
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <button
             type="button"
-            data-cursor="node"
             onClick={() => setPolarMode('forecast')}
-            className={`border p-3 text-left transition-all ${
+            aria-pressed={polarMode === 'forecast'}
+            className={`cursor-pointer rounded-[2px] border p-3.5 text-left transition-colors ${
               polarMode === 'forecast'
-                ? 'border-[var(--accent-cyan)] bg-[rgba(40,200,255,0.1)] shadow-[3px_3px_0_var(--accent-red)]'
-                : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] opacity-70 hover:opacity-100'
+                ? 'border-[var(--border-active)] bg-[var(--accent-primary-dim)]'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)] opacity-75 hover:opacity-100'
             }`}
           >
-            <span className="font-mono-tech block text-[0.56rem] text-[var(--accent-cyan)]">
-              STAGE 01 // PREDICT
+            <span className="font-mono-tech block text-[0.7rem] text-[var(--accent-primary)]">
+              01 Predict
             </span>
-            <span className="font-display mt-1 block text-sm font-bold text-[var(--text-primary)]">
+            <span className="font-display mt-1 block text-sm font-semibold text-[var(--text-primary)]">
               Demand Forecasting
             </span>
           </button>
 
           <button
             type="button"
-            data-cursor="node"
             onClick={() => setPolarMode('optimize')}
-            className={`border p-3 text-left transition-all ${
+            aria-pressed={polarMode === 'optimize'}
+            className={`cursor-pointer rounded-[2px] border p-3.5 text-left transition-colors ${
               polarMode === 'optimize'
-                ? 'border-[var(--accent-red)] bg-[rgba(255,49,85,0.1)] shadow-[3px_3px_0_var(--accent-cyan)]'
-                : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] opacity-70 hover:opacity-100'
+                ? 'border-[var(--border-active)] bg-[var(--accent-primary-dim)]'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)] opacity-75 hover:opacity-100'
             }`}
           >
-            <span className="font-mono-tech block text-[0.56rem] text-[var(--accent-red)]">
-              STAGE 02 // SCHEDULE
+            <span className="font-mono-tech block text-[0.7rem] text-[var(--accent-primary)]">
+              02 Schedule
             </span>
-            <span className="font-display mt-1 block text-sm font-bold text-[var(--text-primary)]">
+            <span className="font-display mt-1 block text-sm font-semibold text-[var(--text-primary)]">
               CP-SAT Optimizer
             </span>
           </button>
         </div>
 
-        <div className="mt-4 border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4">
+        <div
+          ref={polarPanelRef}
+          className="mt-4 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4"
+        >
           {polarMode === 'forecast' ? (
             <div className="space-y-2">
-              <p className="font-mono-tech text-[0.62rem] uppercase text-[var(--accent-cyan)]">
+              <p className="font-mono-tech text-xs text-[var(--accent-primary)]">
                 Pandas + Scikit-learn + XGBoost
               </p>
-              <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+              <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                 Processes polar station telemetry to forecast upcoming energy load and generation windows before scheduling begins.
               </p>
             </div>
           ) : (
             <div className="space-y-2">
-              <p className="font-mono-tech text-[0.62rem] uppercase text-[var(--accent-red)]">
+              <p className="font-mono-tech text-xs text-[var(--accent-primary)]">
                 Google OR-Tools (CP-SAT) + FastAPI + PostgreSQL
               </p>
-              <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+              <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                 Takes forecasted demand as constraints to compute optimal power allocation schedules, persisted in PostgreSQL and served to React.
               </p>
             </div>
@@ -159,10 +256,12 @@ function FlagshipVisual({ project }: { project: ProjectItem }) {
   const activeStage = project.architecture[activeStageIndex] ?? project.architecture[0]
 
   return (
-    <div className="tech-grid-bg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-5 sm:p-6">
-      <div className="font-mono-tech mb-4 flex items-center justify-between text-[0.6rem] uppercase tracking-[0.1em] text-[var(--text-quiet)]">
-        <span>CV PIPELINE EXPLORER</span>
-        <span className="text-[var(--accent-red)]">STEP 0{activeStageIndex + 1} / 0{project.architecture.length}</span>
+    <div className="rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5 sm:p-6">
+      <div className="font-mono-tech mb-4 flex items-center justify-between text-xs text-[var(--text-muted)]">
+        <span>CV Pipeline Explorer</span>
+        <span className="text-[var(--accent-primary)]">
+          Stage 0{activeStageIndex + 1} / 0{project.architecture.length}
+        </span>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -172,15 +271,19 @@ function FlagshipVisual({ project }: { project: ProjectItem }) {
             <div key={node.id} className="flex items-center gap-2">
               <button
                 type="button"
-                data-cursor="node"
                 onClick={() => setActiveStageIndex(idx)}
-                className={`border px-3 py-2.5 text-left transition-all duration-150 ${
+                aria-pressed={isSelected}
+                className={`cursor-pointer rounded-[2px] border px-3 py-2.5 text-left transition-colors ${
                   isSelected
-                    ? 'border-[var(--accent-cyan)] bg-[rgba(40,200,255,0.1)] shadow-[3px_3px_0_var(--accent-red)]'
-                    : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:border-[rgba(245,242,234,0.28)]'
+                    ? 'border-[var(--border-active)] bg-[var(--accent-primary-dim)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)] hover:border-[var(--border-active)]'
                 }`}
               >
-                <span className="font-mono-tech block text-[0.55rem] text-[var(--text-quiet)]">
+                <span
+                  className={`font-mono-tech block text-[0.65rem] ${
+                    isSelected ? 'text-[var(--accent-primary)]' : 'text-[var(--text-muted)]'
+                  }`}
+                >
                   0{idx + 1}
                 </span>
                 <span className="font-display block text-xs font-semibold text-[var(--text-primary)]">
@@ -188,7 +291,7 @@ function FlagshipVisual({ project }: { project: ProjectItem }) {
                 </span>
               </button>
               {idx < project.architecture.length - 1 && (
-                <ArrowRight size={13} className="text-[var(--text-quiet)]" aria-hidden="true" />
+                <ArrowRight size={13} className="text-[var(--text-muted)]" aria-hidden="true" />
               )}
             </div>
           )
@@ -196,11 +299,14 @@ function FlagshipVisual({ project }: { project: ProjectItem }) {
       </div>
 
       {activeStage && (
-        <div className="mt-4 border-t border-[var(--border-subtle)] pt-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-          <span className="font-mono-tech mr-2 text-[var(--accent-cyan)]">
-            [{activeStage.sublabel}]
+        <div
+          ref={stageDetailRef}
+          className="mt-4 border-t border-[var(--border-hairline)] pt-3.5 text-sm leading-relaxed text-[var(--text-secondary)]"
+        >
+          <span className="font-mono-tech mr-2 text-xs text-[var(--accent-primary)]">
+            {activeStage.sublabel}
           </span>
-          Stage 0{activeStageIndex + 1} in the VisionGuard MVP architecture ({activeStage.label}).
+          — Stage 0{activeStageIndex + 1} in the VisionGuard MVP architecture ({activeStage.label}).
         </div>
       )}
     </div>
@@ -224,61 +330,60 @@ export function SelectedWork({ onInspectProject }: SelectedWorkProps) {
       id="projects"
       ref={sectionRef}
       aria-labelledby="projects-title"
-      className="relative z-10 border-t border-[rgba(245,242,234,0.08)] bg-[var(--bg-secondary)] py-20 sm:py-28"
+      className="relative z-10 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-24 sm:py-32"
     >
-      <div className="lab-container">
+      <div className="editorial-container">
         <div data-reveal-mask>
           <SectionHeading
             headingId="projects-title"
-            index="03"
-            kicker="Evidence of engineering"
+            index="02"
+            kicker="Featured engineering"
             title="Selected"
-            highlight="Work"
-            aside="Explore how each system works interactively, or open a project dossier for full architecture and repository links."
+            highlight="Projects"
+            aside="Explore how each system works interactively, or open a project dossier for architecture diagrams and repository links."
           />
         </div>
 
         {/* Alternating Flagship Case-Study Bands */}
-        <div className="divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
+        <div className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
           {flagships.map((project, index) => {
             const reverseOnDesktop = index % 2 === 1
             return (
               <article
                 key={project.id}
-                data-reveal-slide
-                className="grid grid-cols-1 items-center gap-8 py-12 lg:grid-cols-12 lg:gap-12"
+                data-project-band
+                className="grid grid-cols-1 items-center gap-8 py-14 lg:grid-cols-12 lg:gap-14"
               >
                 <div
+                  data-project-visual
                   className={`lg:col-span-6 ${reverseOnDesktop ? 'lg:order-2' : 'lg:order-1'}`}
                 >
                   <FlagshipVisual project={project} />
                 </div>
 
                 <div
+                  data-project-copy
                   className={`lg:col-span-6 ${reverseOnDesktop ? 'lg:order-1' : 'lg:order-2'}`}
                 >
                   <div className="mb-3 flex flex-wrap items-center gap-3">
-                    <span className="font-mono-tech text-xs text-[var(--accent-red)]">
+                    <span className="font-mono-tech text-xs text-[var(--accent-primary)]">
                       {project.index}
                     </span>
-                    <span className="font-mono-tech text-[0.65rem] uppercase tracking-[0.1em] text-[var(--text-secondary)]">
+                    <span className="font-mono-tech text-xs text-[var(--text-secondary)]">
                       {project.category}
                     </span>
                     <span
-                      className={`font-mono-tech border px-2 py-0.5 text-[0.58rem] uppercase tracking-[0.06em] ${statusToneClasses[project.statusTone]}`}
+                      className={`font-mono-tech rounded-[2px] border px-2 py-0.5 text-[0.7rem] ${statusToneClasses[project.statusTone]}`}
                     >
                       {project.status}
                     </span>
                   </div>
 
-                  <h3
-                    data-cursor="glitch"
-                    className="glitch-hover font-display w-fit text-3xl font-bold tracking-[-0.045em] text-[var(--text-primary)] sm:text-4xl"
-                  >
+                  <h3 className="font-display text-3xl font-semibold tracking-[-0.035em] text-[var(--text-primary)] sm:text-4xl">
                     {project.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[#c2c0ca] sm:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
                     {project.summary}
                   </p>
 
@@ -286,22 +391,24 @@ export function SelectedWork({ onInspectProject }: SelectedWorkProps) {
                     {project.stack.slice(0, 7).map((tech) => (
                       <span
                         key={tech}
-                        className="font-mono-tech border border-[rgba(245,242,234,0.12)] px-2.5 py-0.5 text-[0.62rem] text-[var(--text-secondary)]"
+                        className="font-mono-tech rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs text-[var(--text-secondary)]"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-6">
+                  <div className="mt-7 flex flex-wrap items-center gap-6">
                     <button
                       type="button"
-                      data-cursor="inspect"
                       onClick={() => onInspectProject(project.id)}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--text-primary)] transition-colors hover:text-[var(--accent-cyan)]"
+                      className="group inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary)]"
                     >
                       <span>Open Project Dossier</span>
-                      <ArrowUpRight size={15} className="text-[var(--accent-red)]" />
+                      <ArrowUpRight
+                        size={16}
+                        className="text-[var(--accent-primary)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
                     </button>
 
                     {project.githubUrl && (
@@ -309,12 +416,14 @@ export function SelectedWork({ onInspectProject }: SelectedWorkProps) {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        data-cursor="open"
-                        className="font-mono-tech inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-cyan)]"
+                        className="group font-mono-tech inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)] underline-offset-4 transition-colors hover:text-[var(--accent-primary)] hover:underline hover:decoration-[var(--border-active)]"
                       >
                         <FolderGit2 size={14} />
                         <span>Repository</span>
-                        <ExternalLink size={12} />
+                        <ExternalLink
+                          size={12}
+                          className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        />
                       </a>
                     )}
                   </div>
@@ -324,27 +433,28 @@ export function SelectedWork({ onInspectProject }: SelectedWorkProps) {
           })}
         </div>
 
-        {/* Exploratory & Internship Builds — Editorial Index Rows */}
-        <div data-reveal className="mt-14">
-          <p className="font-mono-tech mb-4 text-[0.66rem] uppercase tracking-[0.12em] text-[var(--text-secondary)]">
-            FURTHER BUILDS // HACKATHONS, INTERNSHIPS &amp; HARDWARE
+        {/* Further Builds — Editorial Index Rows */}
+        <div data-project-index-list className="mt-16">
+          <p className="font-mono-tech mb-4 text-xs text-[var(--text-muted)]">
+            Further Builds — Hackathons, Internships &amp; Hardware
           </p>
 
-          <div className="divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
+          <div className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
             {explorations.map((project) => (
               <div
                 key={project.id}
-                className="group grid grid-cols-1 items-center gap-4 py-6 transition-colors hover:bg-[rgba(245,242,234,0.02)] md:grid-cols-[70px_1.1fr_1fr_auto] md:gap-6"
+                data-project-index-row
+                className="group grid grid-cols-1 items-center gap-4 py-6 transition-colors hover:bg-[var(--bg-elevated)] md:grid-cols-[64px_1.1fr_1fr_auto] md:gap-6 md:px-3"
               >
-                <span className="font-mono-tech text-xs text-[var(--accent-cyan)]">
+                <span className="font-mono-tech text-xs text-[var(--accent-primary)]">
                   {project.index}
                 </span>
 
                 <div>
-                  <h3 className="font-display text-xl font-bold tracking-[-0.03em] text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)]">
+                  <h3 className="font-display text-xl font-semibold tracking-[-0.025em] text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-primary)]">
                     {project.title}
                   </h3>
-                  <p className="font-mono-tech mt-1 text-[0.62rem] uppercase tracking-[0.06em] text-[var(--text-quiet)]">
+                  <p className="font-mono-tech mt-1 text-xs text-[var(--text-muted)]">
                     {project.category} · {project.status}
                   </p>
                 </div>
@@ -355,12 +465,14 @@ export function SelectedWork({ onInspectProject }: SelectedWorkProps) {
 
                 <button
                   type="button"
-                  data-cursor="inspect"
                   onClick={() => onInspectProject(project.id)}
-                  className="inline-flex items-center justify-self-start gap-1.5 border border-[var(--border-subtle)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)] md:justify-self-end"
+                  className="group/btn inline-flex cursor-pointer items-center justify-self-start gap-1.5 rounded-[2px] border border-[var(--border-hairline)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--border-active)] hover:text-[var(--accent-primary)] md:justify-self-end"
                 >
                   <span>Dossier</span>
-                  <ArrowUpRight size={14} className="text-[var(--accent-red)]" />
+                  <ArrowUpRight
+                    size={14}
+                    className="text-[var(--accent-primary)] transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                  />
                 </button>
               </div>
             ))}

@@ -92,17 +92,17 @@ export function TechnicalArsenal({ onInspectProject }: TechnicalArsenalProps) {
       id="arsenal"
       ref={sectionRef}
       aria-labelledby="arsenal-title"
-      className="relative z-10 border-t border-[rgba(245,242,234,0.08)] bg-[var(--bg-primary)] py-20 sm:py-28"
+      className="relative z-10 border-t border-[var(--border-hairline)] bg-[var(--bg-elevated)] py-24 sm:py-32"
     >
-      <div className="lab-container">
-        <div data-reveal>
+      <div className="editorial-container">
+        <div data-reveal-mask>
           <SectionHeading
             headingId="arsenal-title"
-            index="02"
-            kicker="Engineering domains & project links"
-            title="Technical"
-            highlight="Arsenal"
-            aside="Choose an engineering domain, then select any technology to trace where it was applied in real builds."
+            index="03"
+            kicker="Technology provenance"
+            title="Skills in"
+            highlight="Practice"
+            aside="Select an engineering domain and any technology to trace where it was applied in real builds."
           />
         </div>
 
@@ -111,7 +111,7 @@ export function TechnicalArsenal({ onInspectProject }: TechnicalArsenalProps) {
           data-reveal
           role="tablist"
           aria-label="Engineering domains"
-          className="mb-10 grid grid-cols-1 gap-2 border-b border-[var(--border-subtle)] pb-4 sm:grid-cols-2 lg:grid-cols-3"
+          className="mb-10 grid grid-cols-1 gap-2 border-b border-[var(--border-hairline)] pb-6 sm:grid-cols-2 lg:grid-cols-3"
         >
           {arsenalDomains.map((domain) => {
             const isActive = activeDomain === domain.id
@@ -126,14 +126,20 @@ export function TechnicalArsenal({ onInspectProject }: TechnicalArsenalProps) {
                   const firstInDomain = techItems.find((t) => t.domain === domain.id)
                   if (firstInDomain) setSelectedTechId(firstInDomain.id)
                 }}
-                className={`flex items-center justify-between border px-4 py-3 text-left transition-all duration-150 ${
+                className={`flex cursor-pointer items-center justify-between rounded-[2px] border px-4 py-3 text-left transition-colors duration-150 ${
                   isActive
-                    ? 'border-[var(--accent-cyan)] bg-[rgba(40,200,255,0.08)] text-[var(--text-primary)] shadow-[3px_3px_0_var(--accent-red)]'
-                    : 'border-[var(--border-subtle)] bg-transparent text-[var(--text-secondary)] hover:border-[rgba(245,242,234,0.28)] hover:text-[var(--text-primary)]'
+                    ? 'border-[var(--border-active)] bg-[var(--accent-primary-dim)] text-[var(--text-primary)]'
+                    : 'border-[var(--border-hairline)] bg-transparent text-[var(--text-secondary)] hover:border-[var(--border-active)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                <span className="font-mono-tech text-[0.7rem] uppercase tracking-[0.06em]">
-                  <span className="mr-2 text-[var(--accent-red)]">{domain.index}</span>
+                <span className="text-sm font-medium">
+                  <span
+                    className={`font-mono-tech mr-2.5 text-xs ${
+                      isActive ? 'text-[var(--accent-primary)]' : 'text-[var(--text-muted)]'
+                    }`}
+                  >
+                    {domain.index}
+                  </span>
                   {domain.label}
                 </span>
               </button>
@@ -153,22 +159,14 @@ export function TechnicalArsenal({ onInspectProject }: TechnicalArsenalProps) {
             className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full lg:block"
           >
             {paths.map((path) => (
-              <g key={path.id}>
-                <path
-                  d={path.d}
-                  fill="none"
-                  stroke="rgba(40,200,255,0.48)"
-                  strokeWidth="1.5"
-                />
-                <path
-                  d={path.d}
-                  fill="none"
-                  stroke="var(--accent-red)"
-                  strokeWidth="1.5"
-                  strokeDasharray="6 14"
-                  className="opacity-70"
-                />
-              </g>
+              <path
+                key={path.id}
+                d={path.d}
+                fill="none"
+                stroke="var(--accent-primary)"
+                strokeOpacity="0.6"
+                strokeWidth="1.5"
+              />
             ))}
           </svg>
 
@@ -184,17 +182,20 @@ export function TechnicalArsenal({ onInspectProject }: TechnicalArsenalProps) {
                       techBtnRefs.current[tech.id] = el
                     }}
                     type="button"
-                    data-cursor="node"
                     aria-pressed={isSelected}
                     onClick={() => setSelectedTechId(tech.id)}
-                    className={`inline-flex items-center gap-2.5 border px-4 py-2.5 text-sm font-medium transition-all duration-150 ${
+                    className={`inline-flex cursor-pointer items-center gap-2.5 rounded-[2px] border px-4 py-2.5 text-sm font-medium transition-colors duration-150 ${
                       isSelected
-                        ? 'border-[var(--accent-cyan)] bg-[rgba(40,200,255,0.12)] text-[var(--text-primary)] shadow-[4px_4px_0_var(--accent-red)]'
-                        : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[#c4c2cc] opacity-80 hover:border-[var(--border-cyan)] hover:opacity-100'
+                        ? 'border-[var(--border-active)] bg-[var(--accent-primary-dim)] text-[var(--text-primary)]'
+                        : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-active)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     <span>{tech.name}</span>
-                    <span className="font-mono-tech text-[0.62rem] text-[var(--accent-cyan)]">
+                    <span
+                      className={`font-mono-tech text-xs ${
+                        isSelected ? 'text-[var(--accent-primary)]' : 'text-[var(--text-muted)]'
+                      }`}
+                    >
                       {tech.projectIds.length}
                     </span>
                   </button>
@@ -202,9 +203,9 @@ export function TechnicalArsenal({ onInspectProject }: TechnicalArsenalProps) {
               })}
             </div>
 
-            <div className="border-l-2 border-[var(--accent-red)] pl-4">
-              <p className="font-mono-tech text-[0.62rem] uppercase tracking-[0.1em] text-[var(--accent-cyan)]">
-                ACTIVE NODE // {selectedTech.name}
+            <div className="border-l-2 border-[var(--accent-primary)] pl-4">
+              <p className="font-mono-tech text-xs text-[var(--accent-primary)]">
+                {selectedTech.name}
               </p>
               <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {selectedTech.role}
@@ -214,8 +215,8 @@ export function TechnicalArsenal({ onInspectProject }: TechnicalArsenalProps) {
 
           {/* Right: Verified Project Relationships */}
           <div className="relative z-10 space-y-2.5">
-            <p className="font-mono-tech mb-2 text-[0.6rem] uppercase tracking-[0.1em] text-[var(--text-quiet)]">
-              PROJECT CONNECTIONS ({selectedTech.projectIds.length} / {projectsData.length})
+            <p className="font-mono-tech mb-2 text-xs text-[var(--text-muted)]">
+              Connected projects ({selectedTech.projectIds.length} of {projectsData.length})
             </p>
 
             {projectsData.map((project) => {
@@ -227,17 +228,16 @@ export function TechnicalArsenal({ onInspectProject }: TechnicalArsenalProps) {
                     projectRowRefs.current[project.id] = el
                   }}
                   type="button"
-                  data-cursor={isConnected ? 'inspect' : undefined}
                   onClick={() => onInspectProject(project.id)}
-                  className={`group flex w-full items-center justify-between border px-4 py-3 text-left transition-all duration-200 ${
+                  className={`group flex w-full cursor-pointer items-center justify-between rounded-[2px] border px-4 py-3 text-left transition-all duration-200 ${
                     isConnected
-                      ? 'border-[var(--accent-cyan)] bg-[rgba(40,200,255,0.08)] text-[var(--text-primary)] shadow-[4px_4px_0_rgba(255,49,85,0.28)]'
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-quiet)] opacity-35 hover:opacity-75'
+                      ? 'border-[var(--border-active)] bg-[var(--accent-primary-dim)] text-[var(--text-primary)]'
+                      : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-muted)] opacity-35 hover:opacity-75'
                   }`}
                 >
                   <div>
                     <span className="block text-sm font-semibold">{project.title}</span>
-                    <span className="font-mono-tech text-[0.58rem] uppercase tracking-[0.06em] text-[var(--text-secondary)]">
+                    <span className="font-mono-tech text-xs text-[var(--text-secondary)]">
                       {project.status}
                     </span>
                   </div>
@@ -245,8 +245,8 @@ export function TechnicalArsenal({ onInspectProject }: TechnicalArsenalProps) {
                     size={15}
                     className={
                       isConnected
-                        ? 'text-[var(--accent-red)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
-                        : 'text-[var(--text-quiet)]'
+                        ? 'text-[var(--accent-primary)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                        : 'text-[var(--text-muted)]'
                     }
                   />
                 </button>
@@ -255,19 +255,19 @@ export function TechnicalArsenal({ onInspectProject }: TechnicalArsenalProps) {
           </div>
         </div>
 
-        {/* Separate Development Environment & Tooling Strip */}
+        {/* Development Environment & Tooling Strip */}
         <div
           data-reveal
-          className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6"
+          className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-6"
         >
-          <span className="font-mono-tech text-[0.64rem] uppercase tracking-[0.1em] text-[var(--text-quiet)]">
-            DEVELOPMENT ENVIRONMENT &amp; TOOLING
+          <span className="font-mono-tech text-xs text-[var(--text-muted)]">
+            Development Environment &amp; Tooling
           </span>
           <div className="flex flex-wrap gap-2">
             {devEnvironmentTools.map((tool) => (
               <span
                 key={tool}
-                className="font-mono-tech border border-[var(--border-subtle)] px-3 py-1 text-xs text-[var(--text-secondary)]"
+                className="font-mono-tech rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1 text-xs text-[var(--text-secondary)]"
               >
                 {tool}
               </span>

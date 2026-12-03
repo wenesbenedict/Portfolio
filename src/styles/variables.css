@@ -2,33 +2,30 @@
   color-scheme: dark;
 
   /* Surfaces */
-  --bg-primary: #080810;
-  --bg-secondary: #11111b;
-  --surface-card: #171722;
-  --surface-raised: #1d1d2a;
+  --bg-canvas: #0E0F0E;
+  --bg-elevated: #151715;
+  --bg-surface: #1C1F1B;
 
   /* Text */
-  --text-primary: #f5f2ea;
-  --text-secondary: #92929f;
-  --text-quiet: #626271;
+  --text-primary: #F2EFE9;
+  --text-secondary: #A3A39C;
+  --text-muted: #6B6C66;
 
   /* Accents */
-  --accent-cyan: #28c8ff;
-  --accent-red: #ff3155;
-  --accent-violet: #a855f7;
+  --accent-primary: #C5E063;
+  --accent-primary-dim: #262D18;
+  --accent-secondary: #8E9B77;
+  --status-paused: #D4A359;
 
   /* Borders */
-  --border-subtle: rgba(245, 242, 234, 0.11);
-  --border-cyan: rgba(40, 200, 255, 0.42);
-  --border-red: rgba(255, 49, 85, 0.45);
-  --border-violet: rgba(168, 85, 247, 0.42);
+  --border-hairline: #262824;
+  --border-active: #4A5434;
 
   /* Typography */
-  --font-display: 'Space Grotesk', 'Inter', sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'Fira Code', 'Courier New', monospace;
+  --font-display: 'Manrope', 'Instrument Sans', sans-serif;
+  --font-body: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Motion & Depth */
-  --ease-out: cubic-bezier(0.2, 0.72, 0.22, 1);
-  --shadow-panel: 0 24px 64px rgba(0, 0, 0, 0.36);
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -16,23 +16,23 @@ export function SectionHeading({
   aside,
 }: SectionHeadingProps) {
   return (
-    <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div className="mb-12 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
       <div>
-        <p className="font-mono-tech mb-2.5 flex items-center gap-2.5 text-[0.68rem] uppercase tracking-[0.12em] text-[var(--text-secondary)]">
-          <span className="text-[var(--accent-red)]">{index}</span>
-          <span>//</span>
+        <p className="font-mono-tech mb-3 flex items-center gap-3 text-xs tracking-[0.04em] text-[var(--text-muted)]">
+          <span className="text-[var(--accent-primary)]">{index}</span>
+          <span>—</span>
           <span>{kicker}</span>
         </p>
         <h2
           id={headingId}
-          className="font-display text-4xl font-bold tracking-[-0.055em] leading-[1.02] text-[var(--text-primary)] sm:text-5xl"
+          className="font-display text-3xl font-semibold tracking-[-0.035em] leading-[1.06] text-[var(--text-primary)] sm:text-5xl"
         >
           {title}{' '}
-          {highlight && <span className="text-[var(--accent-cyan)]">{highlight}</span>}
+          {highlight && <span className="text-[var(--accent-primary)]">{highlight}</span>}
         </h2>
       </div>
       {aside && (
-        <p className="max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
+        <p className="max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
           {aside}
         </p>
       )}

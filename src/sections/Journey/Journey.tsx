@@ -7,12 +7,6 @@ import { journeyData } from '../../data/journey'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const markerColorMap = {
-  red: 'bg-[var(--accent-red)] shadow-[0_0_0_1px_var(--accent-red)]',
-  cyan: 'bg-[var(--accent-cyan)] shadow-[0_0_0_1px_var(--accent-cyan)]',
-  violet: 'bg-[var(--accent-violet)] shadow-[0_0_0_1px_var(--accent-violet)]',
-}
-
 export function Journey() {
   const sectionRef = useRef<HTMLElement>(null)
   const spineRef = useRef<HTMLDivElement>(null)
@@ -23,17 +17,21 @@ export function Journey() {
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       if (!spineRef.current || !sectionRef.current) return
-      gsap.from(spineRef.current, {
-        scaleY: 0,
-        transformOrigin: 'top center',
-        duration: 0.9,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-          once: true,
+      gsap.fromTo(
+        spineRef.current,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          transformOrigin: 'top center',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 70%',
+            end: 'bottom 80%',
+            scrub: 0.6,
+          },
         },
-      })
+      )
     })
 
     return () => {
@@ -47,48 +45,50 @@ export function Journey() {
       id="journey"
       ref={sectionRef}
       aria-labelledby="journey-title"
-      className="relative z-10 border-t border-[rgba(245,242,234,0.08)] bg-[var(--bg-primary)] py-20 sm:py-28"
+      className="relative z-10 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-24 sm:py-32"
     >
-      <div className="lab-container grid grid-cols-1 gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20">
+      <div className="editorial-container grid grid-cols-1 gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20">
         <div data-reveal className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
             headingId="journey-title"
             index="04"
-            kicker="Education & milestones"
+            kicker="Experience & milestones"
             title="My"
             highlight="Journey"
           />
-          <p className="-mt-4 max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
-            Verified academic background, internship builds, Smart India Hackathon participation, and technical certifications.
+          <p className="-mt-6 max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
+            Academic foundation, internship builds, Smart India Hackathon participation, and technical certifications.
           </p>
         </div>
 
-        <div className="relative pl-7">
+        <div className="relative pl-8">
+          {/* Base Hairline Spine */}
+          <div
+            aria-hidden="true"
+            className="absolute top-2 bottom-2 left-[5px] w-[1px] bg-[var(--border-hairline)]"
+          />
+          {/* Scroll-Scrubbed Olive-Lime Progress Spine */}
           <div
             ref={spineRef}
             aria-hidden="true"
-            className="absolute top-1 bottom-1 left-[5px] w-[1px] bg-gradient-to-b from-[var(--accent-red)] via-[var(--accent-cyan)] to-[rgba(40,200,255,0.12)]"
+            className="absolute top-2 bottom-2 left-[5px] w-[1px] bg-[var(--accent-primary)]"
           />
 
-          <div className="space-y-4">
+          <div className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
             {journeyData.map((entry) => (
-              <article
-                key={entry.id}
-                data-reveal
-                className="relative border border-[var(--border-subtle)] bg-gradient-to-br from-[var(--surface-card)] to-[rgba(14,14,23,0.92)] p-6"
-              >
+              <article key={entry.id} data-reveal className="relative py-8">
                 <span
                   aria-hidden="true"
-                  className={`absolute top-7 -left-[27px] h-3 w-3 rounded-full border-2 border-[var(--bg-primary)] ${markerColorMap[entry.accent]}`}
+                  className="absolute top-9 -left-[31px] h-2.5 w-2.5 rounded-full border-2 border-[var(--bg-canvas)] bg-[var(--accent-primary)]"
                 />
-                <div className="font-mono-tech mb-2 flex items-center justify-between gap-4 text-[0.62rem] uppercase tracking-[0.1em] text-[var(--accent-cyan)]">
+                <div className="font-mono-tech mb-2 flex items-center justify-between gap-4 text-xs text-[var(--accent-primary)]">
                   <span>{entry.type}</span>
-                  {entry.period && <span className="text-[var(--text-quiet)]">{entry.period}</span>}
+                  {entry.period && <span className="text-[var(--text-muted)]">{entry.period}</span>}
                 </div>
-                <h3 className="font-display text-xl font-bold tracking-[-0.035em] text-[var(--text-primary)]">
+                <h3 className="font-display text-xl font-semibold tracking-[-0.025em] text-[var(--text-primary)] sm:text-2xl">
                   {entry.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
                   {entry.description}
                 </p>
               </article>

@@ -1,7 +1,5 @@
 import { useMemo, useState } from 'react'
-import { CustomCursor } from './components/CustomCursor/CustomCursor'
 import { Footer } from './components/Footer/Footer'
-import { GlitchOverlay } from './components/GlitchOverlay/GlitchOverlay'
 import { Navbar } from './components/Navbar/Navbar'
 import { ProjectDossierModal } from './components/ProjectDossierModal/ProjectDossierModal'
 import { projectsData } from './data/projects'
@@ -22,15 +20,13 @@ export function App() {
   )
 
   return (
-    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
-      <GlitchOverlay />
-      <CustomCursor />
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <Navbar />
       <main>
         <Hero />
         <About onInspectProject={(id) => setActiveProjectId(id)} />
-        <TechnicalArsenal onInspectProject={(id) => setActiveProjectId(id)} />
         <SelectedWork onInspectProject={(id) => setActiveProjectId(id)} />
+        <TechnicalArsenal onInspectProject={(id) => setActiveProjectId(id)} />
         <Journey />
         <Certifications />
         <Contact />
