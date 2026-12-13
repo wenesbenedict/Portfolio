@@ -1,230 +1,276 @@
-export type ArsenalDomainId =
-  | 'ai-ml'
-  | 'computer-vision'
-  | 'agentic-ai'
-  | 'full-stack'
-  | 'backend-systems'
-  | 'iot-embedded'
+export type ArsenalDomainId = 'frontend' | 'backend' | 'ai-ml'
+export type SkillStage = 'learning' | 'planned'
 
 export interface ArsenalDomain {
   id: ArsenalDomainId
   index: string
   label: string
-  shortLabel: string
 }
 
 export interface TechItem {
   id: string
   name: string
   domain: ArsenalDomainId
-  role: string
-  projectIds: string[]
+  description: string
+  stage?: SkillStage
 }
 
 export const arsenalDomains: ArsenalDomain[] = [
-  { id: 'ai-ml', index: '01', label: 'AI & Machine Learning', shortLabel: 'AI & ML' },
-  {
-    id: 'computer-vision',
-    index: '02',
-    label: 'Computer Vision Engineering',
-    shortLabel: 'Computer Vision',
-  },
-  { id: 'agentic-ai', index: '03', label: 'Agentic AI Engineering', shortLabel: 'Agentic AI' },
-  { id: 'full-stack', index: '04', label: 'Full-Stack Engineering', shortLabel: 'Full-Stack' },
-  {
-    id: 'backend-systems',
-    index: '05',
-    label: 'Backend & Systems Engineering',
-    shortLabel: 'Backend & Systems',
-  },
-  {
-    id: 'iot-embedded',
-    index: '06',
-    label: 'IoT & Embedded Systems',
-    shortLabel: 'IoT & Embedded',
-  },
+  { id: 'frontend', index: '01', label: 'Frontend' },
+  { id: 'backend', index: '02', label: 'Backend' },
+  { id: 'ai-ml', index: '03', label: 'AI & Machine Learning' },
 ]
 
 export const techItems: TechItem[] = [
-  // 01 — AI & Machine Learning
+  // Frontend
+  {
+    id: 'react',
+    name: 'React',
+    domain: 'frontend',
+    description: 'Builds component-based interfaces and interactive application views.',
+  },
+  {
+    id: 'javascript',
+    name: 'JavaScript',
+    domain: 'frontend',
+    description: 'Drives browser-side application logic and interactive behavior.',
+  },
+  {
+    id: 'typescript',
+    name: 'TypeScript',
+    domain: 'frontend',
+    description: 'Adds static types to JavaScript application code.',
+    stage: 'learning',
+  },
+  {
+    id: 'html5',
+    name: 'HTML5',
+    domain: 'frontend',
+    description: 'Structures browser documents and application entry points.',
+  },
+  {
+    id: 'css3',
+    name: 'CSS3',
+    domain: 'frontend',
+    description: 'Styles responsive layouts and interface components.',
+  },
+  {
+    id: 'tailwind-css',
+    name: 'Tailwind CSS',
+    domain: 'frontend',
+    description: 'Uses utility classes to compose responsive interface styles.',
+  },
+  {
+    id: 'vite',
+    name: 'Vite',
+    domain: 'frontend',
+    description: 'Provides the frontend development server and production build tooling.',
+  },
+
+  // Backend
+  {
+    id: 'fastapi',
+    name: 'FastAPI',
+    domain: 'backend',
+    description: 'Builds Python API routes and request handling.',
+    stage: 'learning',
+  },
+  {
+    id: 'rest-apis',
+    name: 'REST APIs',
+    domain: 'backend',
+    description: 'Connects application clients and services through HTTP endpoints.',
+  },
+  {
+    id: 'nodejs',
+    name: 'Node.js',
+    domain: 'backend',
+    description: 'Runs JavaScript services and server-side application logic.',
+  },
+  {
+    id: 'express',
+    name: 'Express.js',
+    domain: 'backend',
+    description: 'Defines Node.js routes and middleware for web APIs.',
+  },
+  {
+    id: 'sql-postgresql',
+    name: 'SQL / PostgreSQL',
+    domain: 'backend',
+    description: 'Models relational data and queries it through PostgreSQL.',
+    stage: 'learning',
+  },
+  {
+    id: 'mongodb',
+    name: 'MongoDB',
+    domain: 'backend',
+    description: 'Stores application records as documents in a NoSQL database.',
+  },
+  {
+    id: 'git',
+    name: 'Git',
+    domain: 'backend',
+    description: 'Tracks source changes and supports collaborative development workflows.',
+  },
+  {
+    id: 'github',
+    name: 'GitHub',
+    domain: 'backend',
+    description: 'Hosts code repositories and supports collaboration around changes.',
+  },
+  {
+    id: 'docker',
+    name: 'Docker',
+    domain: 'backend',
+    description: 'Planned learning in containerized development and deployment.',
+    stage: 'planned',
+  },
+  {
+    id: 'linux',
+    name: 'Linux',
+    domain: 'backend',
+    description: 'Planned learning in command-line and server environments.',
+    stage: 'planned',
+  },
+  {
+    id: 'aws',
+    name: 'AWS',
+    domain: 'backend',
+    description: 'Planned learning in cloud infrastructure and deployment.',
+    stage: 'planned',
+  },
+  {
+    id: 'vs-code',
+    name: 'VS Code',
+    domain: 'backend',
+    description: 'Code editor used in the development workflow.',
+  },
+  {
+    id: 'jupyter-notebook',
+    name: 'Jupyter Notebook',
+    domain: 'backend',
+    description: 'Interactive notebook environment for Python exploration.',
+  },
+
+  // AI & Machine Learning, including computer vision and generative AI
   {
     id: 'python',
     name: 'Python',
     domain: 'ai-ml',
-    role: 'Primary language for ML pipelines, computer vision inference, and FastAPI services.',
-    projectIds: ['visionguard-ai', 'polargrid-ai', 'agricell-ai'],
+    description: 'Used for backend services, data workflows, and computer-vision inference.',
   },
   {
-    id: 'pytorch',
-    name: 'PyTorch',
+    id: 'numpy',
+    name: 'NumPy',
     domain: 'ai-ml',
-    role: 'Deep learning execution and inference runtime behind VisionGuard detection.',
-    projectIds: ['visionguard-ai'],
-  },
-  {
-    id: 'tensorflow',
-    name: 'TensorFlow',
-    domain: 'ai-ml',
-    role: 'Applied neural network experimentation in agricultural ML workflows.',
-    projectIds: ['agricell-ai'],
-  },
-  {
-    id: 'scikit-xgboost',
-    name: 'Scikit-learn & XGBoost',
-    domain: 'ai-ml',
-    role: 'Tabular demand forecasting and predictive modeling for PolarGrid AI.',
-    projectIds: ['polargrid-ai'],
+    description: 'Supports numerical operations and feature calculations.',
+    stage: 'learning',
   },
   {
     id: 'pandas',
     name: 'Pandas',
     domain: 'ai-ml',
-    role: 'Time-series preprocessing and telemetry feature preparation.',
-    projectIds: ['polargrid-ai'],
+    description: 'Organizes and transforms tabular and time-series data.',
+    stage: 'learning',
   },
-
-  // 02 — Computer Vision Engineering
+  {
+    id: 'scikit-learn',
+    name: 'Scikit-learn',
+    domain: 'ai-ml',
+    description: 'Tools for fitting and evaluating classical machine-learning models.',
+    stage: 'learning',
+  },
+  {
+    id: 'pytorch',
+    name: 'PyTorch',
+    domain: 'ai-ml',
+    description: 'Planned learning in deep-learning model development and inference.',
+    stage: 'planned',
+  },
+  {
+    id: 'machine-learning',
+    name: 'Machine Learning',
+    domain: 'ai-ml',
+    description: 'Developing understanding of model-based prediction and inference.',
+    stage: 'learning',
+  },
+  {
+    id: 'deep-learning',
+    name: 'Deep Learning',
+    domain: 'ai-ml',
+    description: 'Developing understanding of neural-network inference and applications.',
+    stage: 'learning',
+  },
   {
     id: 'opencv',
     name: 'OpenCV',
-    domain: 'computer-vision',
-    role: 'Video frame ingestion, stream processing, and visual region overlays.',
-    projectIds: ['visionguard-ai'],
+    domain: 'ai-ml',
+    description: 'Reads and processes video frames for VisionGuard AI.',
   },
   {
     id: 'yolo',
-    name: 'YOLO (Ultralytics)',
-    domain: 'computer-vision',
-    role: 'Object and PPE safety violation detection on uploaded and CCTV feeds.',
-    projectIds: ['visionguard-ai'],
+    name: 'YOLO',
+    domain: 'ai-ml',
+    description: 'Detects people and PPE in VisionGuard AI video frames.',
   },
   {
-    id: 'bytetrack',
-    name: 'ByteTrack',
-    domain: 'computer-vision',
-    role: 'Multi-object tracking across sequential video frames.',
-    projectIds: ['visionguard-ai'],
-  },
-
-  // 03 — Agentic AI Engineering
-  {
-    id: 'llm-summarization',
-    name: 'LLM Incident Summarization',
-    domain: 'agentic-ai',
-    role: 'Automated incident summary generation designed for VisionGuard AI Phase 3.',
-    projectIds: ['visionguard-ai'],
+    id: 'object-detection',
+    name: 'Object Detection',
+    domain: 'ai-ml',
+    description: 'Identifies people and PPE items in VisionGuard AI.',
   },
   {
-    id: 'or-tools-cpsat',
-    name: 'Constraint & Decision Orchestration (OR-Tools)',
-    domain: 'agentic-ai',
-    role: 'Coupling ML forecasts with CP-SAT constraint solvers for autonomous energy scheduling.',
-    projectIds: ['polargrid-ai'],
-  },
-
-  // 04 — Full-Stack Engineering
-  {
-    id: 'react',
-    name: 'React',
-    domain: 'full-stack',
-    role: 'Component-based dashboards, analytics views, and interactive web applications.',
-    projectIds: ['visionguard-ai', 'task-tracker', 'polargrid-ai'],
+    id: 'object-tracking',
+    name: 'Object Tracking',
+    domain: 'ai-ml',
+    description: 'Tracks people across video frames with ByteTrack in VisionGuard AI.',
   },
   {
-    id: 'typescript',
-    name: 'TypeScript',
-    domain: 'full-stack',
-    role: 'Type-safe frontend state and API contract modeling.',
-    projectIds: ['visionguard-ai'],
+    id: 'image-processing',
+    name: 'Image Processing',
+    domain: 'ai-ml',
+    description: 'Samples video frames and produces incident snapshots with OpenCV.',
   },
   {
-    id: 'javascript',
-    name: 'JavaScript',
-    domain: 'full-stack',
-    role: 'MERN application logic, DOM state, and interactive web interfaces.',
-    projectIds: ['task-tracker', 'student-wellbeing'],
+    id: 'generative-ai',
+    name: 'Generative AI',
+    domain: 'ai-ml',
+    description: 'Currently learning generative workflows through incident summarization.',
+    stage: 'learning',
   },
   {
-    id: 'nodejs-express',
-    name: 'Node.js & Express',
-    domain: 'full-stack',
-    role: 'REST APIs, JWT authentication middleware, and server-side routing.',
-    projectIds: ['task-tracker'],
+    id: 'llm-integration',
+    name: 'LLM Integration',
+    domain: 'ai-ml',
+    description: 'Currently learning to connect application context to language models.',
+    stage: 'learning',
   },
   {
-    id: 'vite-tailwind',
-    name: 'Vite & Tailwind CSS',
-    domain: 'full-stack',
-    role: 'Rapid frontend bundling and utility-driven responsive UI systems.',
-    projectIds: ['visionguard-ai', 'task-tracker', 'polargrid-ai'],
-  },
-
-  // 05 — Backend & Systems Engineering
-  {
-    id: 'fastapi',
-    name: 'FastAPI',
-    domain: 'backend-systems',
-    role: 'High-throughput Python REST APIs, Pydantic validation, and WebSocket streams.',
-    projectIds: ['visionguard-ai', 'polargrid-ai'],
+    id: 'rag',
+    name: 'RAG',
+    domain: 'ai-ml',
+    description: 'Planned learning in grounding model responses with retrieved information.',
+    stage: 'planned',
   },
   {
-    id: 'postgresql',
-    name: 'PostgreSQL',
-    domain: 'backend-systems',
-    role: 'Relational persistence for incident logs, station telemetry, and schedules.',
-    projectIds: ['visionguard-ai', 'polargrid-ai'],
+    id: 'ai-agents',
+    name: 'AI Agents',
+    domain: 'ai-ml',
+    description: 'Planned learning in systems that coordinate multi-step tasks.',
+    stage: 'planned',
   },
   {
-    id: 'mongodb',
-    name: 'MongoDB & Mongoose',
-    domain: 'backend-systems',
-    role: 'Document storage and schema modeling for authenticated task tracking.',
-    projectIds: ['task-tracker'],
+    id: 'vector-databases',
+    name: 'Vector Databases',
+    domain: 'ai-ml',
+    description: 'Planned learning in embedding storage and similarity search.',
+    stage: 'planned',
   },
   {
-    id: 'sqlite',
-    name: 'SQLite',
-    domain: 'backend-systems',
-    role: 'Lightweight relational storage for internship prototypes.',
-    projectIds: ['student-wellbeing'],
-  },
-  {
-    id: 'docker',
-    name: 'Docker Compose',
-    domain: 'backend-systems',
-    role: 'Multi-container orchestration across frontend, API, and database services.',
-    projectIds: ['visionguard-ai', 'polargrid-ai'],
-  },
-  {
-    id: 'websockets-rest',
-    name: 'WebSockets & REST APIs',
-    domain: 'backend-systems',
-    role: 'Real-time alert delivery and structured client-server communication.',
-    projectIds: ['visionguard-ai', 'task-tracker'],
-  },
-
-  // 06 — IoT & Embedded Systems
-  {
-    id: 'arduino',
-    name: 'Arduino',
-    domain: 'iot-embedded',
-    role: 'Microcontroller prototyping and hardware I/O experimentation.',
-    projectIds: ['iot-embedded'],
-  },
-  {
-    id: 'c-cpp',
-    name: 'C / C++',
-    domain: 'iot-embedded',
-    role: 'Embedded microcontroller firmware and low-level systems programming.',
-    projectIds: ['iot-embedded'],
-  },
-  {
-    id: 'sensors',
-    name: 'Hardware Sensors & Serial',
-    domain: 'iot-embedded',
-    role: 'Analog/digital sensor reading, threshold checks, and serial monitoring.',
-    projectIds: ['iot-embedded'],
+    id: 'langchain',
+    name: 'LangChain',
+    domain: 'ai-ml',
+    description: 'Planned exploration of orchestration tools for LLM applications.',
+    stage: 'planned',
   },
 ]
-
-export const devEnvironmentTools = ['Git', 'GitHub', 'VS Code', 'Jupyter Notebook']

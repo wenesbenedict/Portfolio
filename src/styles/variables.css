@@ -22,9 +22,9 @@
   --border-active: #4A5434;
 
   /* Typography */
-  --font-display: 'Manrope', 'Instrument Sans', sans-serif;
-  --font-body: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'Getai Grotesk', sans-serif;
+  --font-body: 'Martian Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-mono: 'Departure Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);

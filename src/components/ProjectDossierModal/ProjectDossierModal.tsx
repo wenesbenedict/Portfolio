@@ -235,7 +235,7 @@ export function ProjectDossierModal({ project, onClose }: ProjectDossierModalPro
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveTab(tab.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                className={`font-mono-tech shrink-0 cursor-pointer border-b-2 px-3.5 py-2.5 text-xs transition-colors ${
+                className={`font-body shrink-0 cursor-pointer border-b-2 px-3.5 py-2.5 text-xs transition-colors ${
                   selected
                     ? 'border-[var(--accent-primary)] text-[var(--text-primary)]'
                     : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -284,7 +284,7 @@ export function ProjectDossierModal({ project, onClose }: ProjectDossierModalPro
                           className="overflow-hidden rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
                         >
                           {failedImages[shot.url] ? (
-                            <div className="font-mono-tech grid aspect-video place-items-center p-4 text-center text-xs text-[var(--text-muted)]">
+                            <div className="font-body grid aspect-video place-items-center p-4 text-center text-xs text-[var(--text-muted)]">
                               Screenshot preview unavailable offline ({shot.title})
                             </div>
                           ) : (
@@ -338,7 +338,7 @@ export function ProjectDossierModal({ project, onClose }: ProjectDossierModalPro
                         <span className="font-mono-tech text-[0.7rem] text-[var(--text-muted)]">
                           0{index + 1}
                         </span>
-                        <h4 className="font-display mt-2 text-sm font-semibold text-[var(--text-primary)]">
+                        <h4 className="font-mono-tech mt-2 text-sm font-semibold text-[var(--text-primary)]">
                           {node.label}
                         </h4>
                         <p className="font-mono-tech mt-1 text-xs text-[var(--accent-primary)]">
@@ -400,7 +400,7 @@ export function ProjectDossierModal({ project, onClose }: ProjectDossierModalPro
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-[2px] border border-[var(--border-active)] bg-[var(--accent-primary-dim)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                className="font-body group inline-flex items-center gap-2 rounded-[2px] border border-[var(--border-active)] bg-[var(--accent-primary-dim)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
               >
                 <span>View on GitHub</span>
                 <ExternalLink

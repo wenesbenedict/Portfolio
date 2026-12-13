@@ -134,7 +134,7 @@ function FlagshipVisual({ project }: { project: ProjectItem }) {
           className="relative aspect-video overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
         >
           {failedImages[activeShot.url] ? (
-            <div className="font-mono-tech grid h-full place-items-center p-4 text-center text-xs text-[var(--text-muted)]">
+            <div className="font-body grid h-full place-items-center p-4 text-center text-xs text-[var(--text-muted)]">
               Screenshot preview unavailable offline ({activeShot.title})
             </div>
           ) : (
@@ -162,7 +162,7 @@ function FlagshipVisual({ project }: { project: ProjectItem }) {
                 type="button"
                 onClick={() => setActiveShotIndex(idx)}
                 aria-pressed={idx === activeShotIndex}
-                className={`font-mono-tech cursor-pointer rounded-[2px] border px-2.5 py-1 text-xs transition-colors ${
+                className={`font-body cursor-pointer rounded-[2px] border px-2.5 py-1 text-xs transition-colors ${
                   idx === activeShotIndex
                     ? 'border-[var(--border-active)] bg-[var(--accent-primary-dim)] text-[var(--accent-primary)]'
                     : 'border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-active)] hover:text-[var(--text-primary)]'
@@ -286,7 +286,7 @@ function FlagshipVisual({ project }: { project: ProjectItem }) {
                 >
                   0{idx + 1}
                 </span>
-                <span className="font-display block text-xs font-semibold text-[var(--text-primary)]">
+                <span className="font-mono-tech block text-xs font-semibold text-[var(--text-primary)]">
                   {node.label}
                 </span>
               </button>
@@ -416,7 +416,7 @@ export function SelectedWork({ onInspectProject }: SelectedWorkProps) {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group font-mono-tech inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)] underline-offset-4 transition-colors hover:text-[var(--accent-primary)] hover:underline hover:decoration-[var(--border-active)]"
+                        className="group font-body inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)] underline-offset-4 transition-colors hover:text-[var(--accent-primary)] hover:underline hover:decoration-[var(--border-active)]"
                       >
                         <FolderGit2 size={14} />
                         <span>Repository</span>

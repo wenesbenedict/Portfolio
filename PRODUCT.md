@@ -22,12 +22,12 @@ Instead of static resume bullet points or generic skill bars, the portfolio prov
 ## Operating Context
 
 - Evaluated on desktop and mobile browsers by time-constrained recruiters and engineers.
-- Visitors inspect project summaries, open the 3-tab `ProjectDossierModal` (`Overview & Problem`, `Architecture`, `Features & Stack`), trace technologies to builds, and reach out via direct email copy, GitHub, or LinkedIn.
+- Visitors inspect project summaries, open the 3-tab `ProjectDossierModal` (`Overview & Problem`, `Architecture`, `Features & Stack`), trace technologies to builds, and reach out through the contact form, direct email, GitHub, or LinkedIn.
 
 ## Capabilities and Constraints
 
 - **Stack:** React 19, TypeScript, Vite 6, Tailwind CSS v4, GSAP 3.12 (`ScrollTrigger`), Lucide icons.
-- **Honest Framing:** All project statuses (`Paused — MVP Architecture`, `Completed — Internship`, `Prototype`, `SIH Project`, `Ongoing Experiments`), metrics, and the front-end-only contact composer must remain strictly truthful—no fabricated metrics, testimonials, or backend claims.
+- **Honest Framing:** All project statuses (`Paused — MVP Architecture`, `Completed — Internship`, `Prototype`, `SIH Project`, `Ongoing Experiments`), metrics, and contact-delivery status must remain strictly truthful—no fabricated metrics, testimonials, or claims that an unconfigured email provider delivered a message.
 - **Zero Unnecessary Dependencies:** Preserve the lean React + Vite + GSAP architecture.
 
 ## Brand Commitments
@@ -46,7 +46,7 @@ Instead of static resume bullet points or generic skill bars, the portfolio prov
 
 1. **Proof Over Claims:** Every skill and principle links directly to real project architecture or screenshots.
 2. **Immediate Readability:** Content is immediately visible and scannable without loading screens or scroll-hijacking.
-3. **Honesty by Default:** Paused, prototype, and front-end-only states are labeled transparently.
+3. **Honesty by Default:** Paused, prototype, and contact-delivery configuration states are labeled transparently.
 4. **Restraint in Motion:** Animation clarifies state changes and hierarchy while respecting `prefers-reduced-motion`.
 
 ## Accessibility & Inclusion

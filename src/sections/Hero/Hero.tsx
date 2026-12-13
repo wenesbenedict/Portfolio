@@ -20,23 +20,23 @@ export function Hero() {
       className="relative z-10 flex min-h-[100svh] flex-col justify-between overflow-hidden pt-28 pb-12 sm:pt-32 sm:pb-16"
     >
       {/* Top Quiet Metadata Strip */}
-      <div className="editorial-container flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-hairline)] pb-5">
+      <div className="editorial-container flex flex-col items-start gap-3 border-b border-[var(--border-hairline)] pb-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <p
           data-hero-fade
-          className="font-mono-tech text-xs tracking-[0.04em] text-[var(--text-secondary)]"
+          className="font-mono-tech w-full min-w-0 break-words text-xs tracking-[0.04em] text-[var(--text-secondary)] sm:w-auto"
         >
           {profileData.education}
         </p>
 
         <p
           data-hero-fade
-          className="font-mono-tech inline-flex items-center gap-2 text-xs text-[var(--text-secondary)]"
+          className="font-mono-tech inline-flex w-full min-w-0 items-center gap-2 text-xs text-[var(--text-secondary)] sm:w-auto"
         >
           <span
             aria-hidden="true"
-            className="h-2 w-2 rounded-full bg-[var(--accent-primary)]"
+            className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent-primary)]"
           />
-          {profileData.availability}
+          <span className="min-w-0 flex-1 break-words">{profileData.availability}</span>
         </p>
       </div>
 
@@ -47,7 +47,7 @@ export function Hero() {
           <div className="lg:col-span-7">
             <h1
               id="hero-title"
-              className="font-display text-[clamp(3rem,8.6vw,6.8rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-[var(--text-primary)]"
+              className="font-display text-[clamp(3rem,8vw,5.8rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-[var(--text-primary)]"
             >
               <span className="block overflow-hidden pb-1">
                 <span data-hero-word className="inline-block">
@@ -66,7 +66,7 @@ export function Hero() {
 
             <p
               data-hero-fade
-              className="mt-7 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg"
+              className="mt-7 w-full min-w-0 max-w-xl break-words text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg"
             >
               {profileData.heroIntro}
             </p>

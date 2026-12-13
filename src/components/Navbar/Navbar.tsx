@@ -197,7 +197,7 @@ export function Navbar() {
             onClick={() => {
               if (menuOpen) handleCloseMenu()
             }}
-            className="font-display text-[0.95rem] font-semibold tracking-[-0.025em] text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary)]"
+            className="font-body text-[0.95rem] font-medium tracking-[-0.025em] text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary)]"
             aria-label={`${profileData.name}, home`}
           >
             {profileData.name}
@@ -286,7 +286,7 @@ export function Navbar() {
                   className="group flex items-baseline justify-between py-4 transition-transform duration-200 hover:translate-x-1"
                 >
                   <span
-                    className={`font-display text-2xl font-semibold tracking-[-0.03em] ${
+                    className={`font-body text-2xl font-medium tracking-[-0.03em] ${
                       isActive ? 'text-[var(--accent-primary)]' : 'text-[var(--text-primary)]'
                     }`}
                   >

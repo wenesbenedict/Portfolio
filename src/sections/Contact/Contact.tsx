@@ -8,9 +8,8 @@ export function Contact() {
   const sectionRef = useRef<HTMLElement>(null)
   const [copied, setCopied] = useState(false)
   const [composerOpen, setComposerOpen] = useState(false)
-  const [statusMessage, setStatusMessage] = useState(
-    'This form is a front-end preview and is not connected to an email backend. Use the direct email link or copy button above.',
-  )
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [statusMessage, setStatusMessage] = useState('')
 
   useEffect(() => {
     if (!sectionRef.current) return
@@ -36,12 +35,43 @@ export function Contact() {
     }
   }
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setStatusMessage(
-      `No message was sent: this form is a front-end preview without an email backend. Please email ${profileData.email} directly.`,
-    )
-    e.currentTarget.reset()
+    if (isSubmitting) return
+
+    const form = e.currentTarget
+    const formData = new FormData(form)
+    setIsSubmitting(true)
+    setStatusMessage('Sending your message…')
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.get('name'),
+          email: formData.get('email'),
+          message: formData.get('message'),
+          website: formData.get('website'),
+        }),
+      })
+      const result = await response.json() as { message?: string; error?: string }
+
+      if (!response.ok) {
+        throw new Error(result.error ?? 'Your message could not be sent. Please try again.')
+      }
+
+      setStatusMessage(result.message ?? 'Your message has been sent.')
+      form.reset()
+    } catch (error) {
+      setStatusMessage(
+        error instanceof Error
+          ? `${error.message} You can also email ${profileData.email} directly.`
+          : `Your message could not be sent. Please email ${profileData.email} directly.`,
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -86,7 +116,7 @@ export function Contact() {
               <span className="font-mono-tech w-20 text-xs text-[var(--text-muted)]">
                 Email
               </span>
-              <span className="font-display text-xl font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-primary)] sm:text-2xl">
+              <span className="font-body text-xl font-medium text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-primary)] sm:text-2xl">
                 {profileData.email}
               </span>
             </a>
@@ -95,7 +125,7 @@ export function Contact() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="font-mono-tech inline-flex cursor-pointer items-center gap-2 rounded-[2px] border border-[var(--border-hairline)] px-3.5 py-2 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-active)] hover:text-[var(--text-primary)]"
+                className="font-body inline-flex cursor-pointer items-center gap-2 rounded-[2px] border border-[var(--border-hairline)] px-3.5 py-2 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-active)] hover:text-[var(--text-primary)]"
               >
                 {copied ? (
                   <>
@@ -136,7 +166,7 @@ export function Contact() {
                 <span className="font-mono-tech w-20 text-xs text-[var(--text-muted)]">
                   {item.label}
                 </span>
-                <span className="font-display text-xl font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-primary)] sm:text-2xl">
+                <span className="font-body text-xl font-medium text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-primary)] sm:text-2xl">
                   {item.value}
                 </span>
               </div>
@@ -153,17 +183,28 @@ export function Contact() {
           <button
             type="button"
             onClick={() => setComposerOpen((prev) => !prev)}
-            className="font-mono-tech cursor-pointer text-xs text-[var(--text-secondary)] underline decoration-[var(--border-active)] underline-offset-4 transition-colors hover:text-[var(--accent-primary)]"
+            className="font-body cursor-pointer text-xs text-[var(--text-secondary)] underline decoration-[var(--border-active)] underline-offset-4 transition-colors hover:text-[var(--accent-primary)]"
           >
-            {composerOpen ? 'Hide message composer ↑' : 'Open front-end message composer ↓'}
+            {composerOpen ? 'Hide message composer ↑' : 'Send a message ↓'}
           </button>
 
           {composerOpen && (
             <div className="mt-6 max-w-2xl rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-6 sm:p-8">
               <p className="font-mono-tech mb-4 text-xs text-[var(--accent-primary)]">
-                Front-End Preview Composer (No Email Backend)
+                Contact form
               </p>
               <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="contact-website">Leave this field empty</label>
+                  <input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
+
                 <div>
                   <label
                     htmlFor="contact-name"
@@ -218,8 +259,13 @@ export function Contact() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <Button type="submit" variant="primary" className="w-full justify-between">
-                    Prepare message
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    disabled={isSubmitting}
+                    className="w-full justify-between disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {isSubmitting ? 'Sending…' : 'Send message'}
                   </Button>
                 </div>
 

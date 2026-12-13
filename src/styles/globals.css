@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts.css";
 @import "./variables.css";
 @import "./animations.css";
 
@@ -20,6 +21,7 @@
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-family: var(--font-body);
+    font-stretch: 100%;
     font-size: 16px;
     line-height: 1.65;
     overflow-x: hidden;
@@ -51,6 +53,10 @@
 
 .font-display {
   font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
 }
 
 .font-mono-tech {

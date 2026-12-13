@@ -106,9 +106,9 @@ components:
 
 ## Typography
 
-- **Display (`Manrope`, weights 500–700):** Hero (`clamp(3rem, 8.6vw, 6.8rem)`, `-0.045em` tracking) and section headings (`3rem`, `-0.035em` tracking).
-- **Body (`Instrument Sans`, weights 400–600):** `16px` base (`line-height: 1.65`) for comfortable long-form reading.
-- **Technical Metadata (`JetBrains Mono`, weights 400–500):** `0.75rem` with `font-variant-numeric: tabular-nums` for index numbers (`01`–`06`), dates, and stack tags.
+- **Display (`Getai Grotesk`):** Locally hosted single-weight display face for the hero name, section headings, project titles, and other prominent statements.
+- **Body and Interface (`Martian Mono`, variable):** Locally hosted variable font for navigation, buttons, descriptions, and general interface copy; `16px` base with `line-height: 1.65` for readable long-form text.
+- **Technical Metadata (`Departure Mono`):** Locally hosted OFL font for section numbers, project identifiers, skill tags, dates, and compact technical labels; use `font-variant-numeric: tabular-nums`.
 - **Case Discipline:** Use sentence case for section headings and navigation links; avoid unnecessary all-caps or `//` terminal prefixes.
 
 ## Layout
@@ -130,7 +130,7 @@ components:
 
 - **Navbar (`src/components/Navbar/Navbar.tsx`):** `68px` fixed header with `rgba(14,15,14,0.86)` backdrop-blur on scroll, integrated `1.5px` `#C5E063` scroll-progress hairline, GSAP sliding active indicator on desktop (`>= 768px`), and full-viewport staggered drawer on mobile (`< 768px`).
 - **Button (`src/components/Button/Button.tsx`):** `46px` min-height, `2px` radius, reduced-motion-safe magnetic pointer micro-interaction, and `ArrowUpRight` directional shift.
-- **SectionHeading (`src/components/SectionHeading/SectionHeading.tsx`):** `JetBrains Mono` index (`01`–`05`), `Manrope` title with `#C5E063` highlight word, and optional right-aligned aside.
+- **SectionHeading (`src/components/SectionHeading/SectionHeading.tsx`):** `Departure Mono` index (`01`–`05`), `Getai Grotesk` title with `#C5E063` highlight word, and optional right-aligned aside.
 - **ProjectDossierModal (`src/components/ProjectDossierModal/ProjectDossierModal.tsx`):** 3-tab accessible dialog (`Overview & Problem`, `Architecture`, `Features & Stack`) with GSAP open/close/tab transitions and `Escape` / focus-restoration support.
 
 ## Do's and Don'ts
